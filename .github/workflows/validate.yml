@@ -14,7 +14,9 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - run: pip install pytest-homeassistant-custom-component "opower>=0.23.1" ruff
+      # habluetooth 10 dropped recover_adapter, which the HA 2026.10 test fixtures patch.
+      # Remove the pin once pytest-homeassistant-custom-component supports habluetooth 10.
+      - run: pip install pytest-homeassistant-custom-component "opower>=0.23.1" "habluetooth<10" ruff
       - run: ruff format --check .
       - run: pytest -q
   hassfest:
